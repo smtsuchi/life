@@ -9,7 +9,7 @@ import { authClient } from "./supabase/server";
 export type Owner = { id: string; email: string };
 
 /** True when this Supabase user is the dashboard's owner (LIFE_OWNER_EMAIL, if set). */
-function isOwner(email: string | undefined): boolean {
+export function isOwner(email: string | undefined): boolean {
   const owner = process.env.LIFE_OWNER_EMAIL?.toLowerCase();
   return !!email && (!owner || email.toLowerCase() === owner);
 }

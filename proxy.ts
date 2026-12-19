@@ -31,7 +31,8 @@ export async function proxy(request: NextRequest) {
   const signedIn = !!data?.claims;
   const { pathname, search } = request.nextUrl;
 
-  if (!signedIn && pathname !== "/login") {
+  // /login and the /auth/callback sign-in return must work while signed out.
+  if (!signedIn && pathname !== "/login" && !pathname.startsWith("/auth/")) {
     const url = request.nextUrl.clone();
     url.pathname = "/login";
     url.search = pathname === "/" ? "" : `?next=${encodeURIComponent(pathname + search)}`;

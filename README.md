@@ -66,11 +66,11 @@ cp .env.example .env.local    # paste the local URL/keys from `supabase status`,
 npm run dev                   # http://localhost:3000
 ```
 
-Create your login once in Supabase Studio (Authentication → Add user) or with the admin API, using `LIFE_OWNER_EMAIL`. Then use **Settings** to create an API key for Shortcuts ([`docs/SHORTCUTS.md`](docs/SHORTCUTS.md)) and to connect Strava, Spotify and Last.fm.
+Sign-in is **Google** (or an emailed magic link as backup) through Supabase Auth, and only `LIFE_OWNER_EMAIL` gets in. Anyone else is signed out, and an account their attempt just created is deleted, since the auth project is shared with the wedding site. Locally, create the owner in Supabase Studio (Authentication → Add user) and use the magic link (emails land in Mailpit at http://127.0.0.1:54324). For local Google sign-in, see `[auth.external.google]` in `supabase/config.toml`. Then use **Settings** to create an API key for Shortcuts ([`docs/SHORTCUTS.md`](docs/SHORTCUTS.md)) and to connect Strava, Spotify and Last.fm.
 
 Checks: `npx next typegen && npx tsc --noEmit`, `npm run lint`, `npm run build`.
 
-**Hosted database:** `supabase link` then `supabase db push`, or run `supabase/migrations/*.sql` in order in the SQL editor. For the frequent syncs in `003_schedules.sql`, add two Vault secrets (SQL editor):
+**Hosted database:** this app shares the wedding Supabase project (every object is prefixed `life_`, as `nyc_travel` uses `trip_`). Run `supabase/migrations/*.sql` in order in the SQL editor. **Don't use `supabase db push`**: the wedding project has its own migration history, including a `001`, so the push would skip this app's files. In that project's Authentication settings, enable the Google provider and add `https://life.<your-domain>/auth/callback` to the redirect URLs. For the frequent syncs in `003_schedules.sql`, add two Vault secrets (SQL editor):
 
 ```sql
 select vault.create_secret('https://life.<your-domain>', 'life_site_url');
