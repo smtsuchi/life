@@ -1,0 +1,18 @@
+/node_modules
+/.next/
+/out/
+.DS_Store
+*.pem
+npm-debug.log*
+.env*
+!.env.example
+.vercel
+*.tsbuildinfo
+next-env.d.ts
+# personal data exports used by backfill scripts — never commit
+/imports/
+/scripts/.work/
+
+# Supabase CLI local state
+/supabase/.temp/
+/supabase/.branches/
