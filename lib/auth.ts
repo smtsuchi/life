@@ -14,12 +14,17 @@ export function isOwner(email: string | undefined): boolean {
   return !!email && (!owner || email.toLowerCase() === owner);
 }
 
-/** Current signed-in owner, or null. Verifies the session with Supabase Auth; deduped per request. */
+/**
+ * Current signed-in owner, or null; deduped per request. getClaims verifies the session JWT's
+ * signature against the project's published (ES256) keys, so it doesn't need a round trip to
+ * Supabase Auth on every page the way getUser does.
+ */
 export const currentOwner = cache(async (): Promise<Owner | null> => {
   const sb = await authClient();
-  const { data } = await sb.auth.getUser();
-  const u = data.user;
-  return u && isOwner(u.email) ? { id: u.id, email: u.email! } : null;
+  const { data } = await sb.auth.getClaims();
+  const c = data?.claims;
+  const email = typeof c?.email === "string" ? c.email : undefined;
+  return c?.sub && isOwner(email) ? { id: c.sub, email: email! } : null;
 });
 
 /** Data Access Layer guard for pages and server actions. */
