@@ -60,7 +60,7 @@ It will live at **`life.<your-domain>`** as its own Vercel project, set up the s
 
 ```bash
 npm install
-supabase start                # local Postgres + Auth in Docker; migrations apply automatically
+npm run db:start              # local Supabase in Docker (migrations apply; Google sign-in if configured)
 cp .env.example .env.local    # paste the local URL/keys from `supabase status`, set LIFE_OWNER_EMAIL,
                               # TOKEN_ENCRYPTION_KEY and CRON_SECRET (openssl rand -base64 32)
 npm run dev                   # http://localhost:3000

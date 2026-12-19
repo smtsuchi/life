@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "db:start": "scripts/db-start.sh",
+    "db:stop": "supabase stop"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.23.0",
