@@ -31,7 +31,7 @@ async function Flash({ searchParams }: { searchParams: PageProps<"/settings">["s
 
 const CONNECTABLE: { id: string; name: string; how: "oauth" | "lastfm" | "username"; blurb: string; env: string[] }[] = [
   { id: "strava", name: "Strava", how: "oauth", blurb: "Runs and workouts. New activities arrive by webhook.", env: ["STRAVA_CLIENT_ID", "STRAVA_CLIENT_SECRET", "STRAVA_WEBHOOK_VERIFY_TOKEN"] },
-  { id: "spotify", name: "Spotify", how: "oauth", blurb: "Now playing and recent plays (Personal tier, needs Premium).", env: ["SPOTIFY_CLIENT_ID", "SPOTIFY_CLIENT_SECRET"] },
+  { id: "spotify", name: "Spotify", how: "oauth", blurb: "Now playing and recent plays. Personal tier: the app owner needs Premium; other users must be on the app's User Management list. Never sent to Claude.", env: ["SPOTIFY_CLIENT_ID", "SPOTIFY_CLIENT_SECRET"] },
   { id: "lastfm", name: "Last.fm", how: "lastfm", blurb: "Every scrobble, forever. Connect Spotify scrobbling in last.fm settings first.", env: ["LASTFM_API_KEY", "LASTFM_USERNAME"] },
   { id: "letterboxd", name: "Letterboxd", how: "username", blurb: "Film diary from your public RSS feed (latest ~50 entries). Import diary.csv for the rest.", env: [] },
 ];
@@ -127,6 +127,10 @@ async function Sections() {
         </ul>
         <p className="mt-2 text-xs text-muted">
           OAuth redirect URLs: <code>{siteUrl()}/api/connect/strava/callback</code> · <code>{siteUrl()}/api/connect/spotify/callback</code>
+        </p>
+        <p className="mt-1 text-xs text-muted">
+          Spotify: developer.spotify.com/dashboard → your app → Settings → Redirect URIs. It must be https, or http://127.0.0.1:3000 locally (Spotify rejects
+          &ldquo;localhost&rdquo;).
         </p>
       </Widget>
 
